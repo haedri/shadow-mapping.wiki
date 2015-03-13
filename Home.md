@@ -5,17 +5,12 @@
 In this tutorial we will see how to do some shadow mapping with Libgdx, it will cover some specific points :
 
 * Directional Lights
-
 * Point Lights
-
 * Multiple lights, multi-pass / forward rendering
-
 * It will cover shadows, not lighting techniques (colors, reflection,...)
 
 It is best if you already have some knowledge about :
-
 * 3D with Libgdx
-
 * Shaders
 
 I will try to do a tutorial as I like them : small "exercises" with steps and hints so that you can find the answer by yourself, and my solution after. There will be lots of “useless” steps, that are just here to help understand how things work.
@@ -28,7 +23,7 @@ For the best viewing experience this tutorial should be viewed in PDF: [http://w
 
 There are hundreds of different techniques that can be used for shadow mapping (especially when dealing with multiple lights), in this tutorial we will just see one that works with Libgdx 1.5 & Open GL 2.0, it is not the most optimized one, it’s just to cover the basic and get something that works.
 
-I am not a native english speaker, there can be some typos or badly written sentences, don’t hesitate to contact me if you want to correct this tutorial (I can give you a temporary write permission on the Google Doc), no worries!
+I am not a native english speaker, there can be some typos or badly written sentences, don’t hesitate to contact me if you want to correct this tutorial (you can just fork the github wiki for example), no worries!
 
 ## Part 1 : the scene
 
@@ -51,15 +46,10 @@ The project zip can be downloaded here:
 ### The scene
 
 The scene we will use is just a complex enough test case :
-
 * One directional light (spot on the wall)
-
 * Two point lights (fire & torch)
-
 * Multiple objects
-
 * Floating objects
-
 * High vertex count
 
 It’s just a single big model that contains everything, it uses some elements created for one of my games that I just randomly put together to get this scene.
@@ -83,9 +73,7 @@ The shader program (*SimpleTextureShader*) is a simplified version of the defaul
 ### Tool classes
 
 * **IntFirstPersonCameraController : **just a copy/paste of LibGdx FirstPersonCameraController but adding support for azerty keyboards & sprinting (using left shift or left ctrl)
-
 * **FrameBufferCubeMap : **copy of LibGdx FrameBuffer but with CubeMap support, this class might not be disposed correctly when exiting program.
-
 * **ScreenshotFactory : **copy of the sample screenshot factory from LibGdx documentation, adding support for specific width/height (to get a screenshot from a frame buffer) and filename prefix.
 
 ## Part 2 : one directional light
@@ -101,7 +89,6 @@ If you already know a bit about shadow mapping you can go through this part quic
 #### Exercise
 
 * Create a new camera on the square light (33,10,3), looking at the center of the room (negative x)
-
 * Render the scene with this camera
 
 #### Notes
@@ -112,25 +99,21 @@ If you already know a bit about shadow mapping you can go through this part quic
 
 First we have to create a new *PerspectiveCamera*:
 
+```java
 cameraLight = new PerspectiveCamera(120f, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-
 cameraLight.near = 1f;
-
 cameraLight.far = 100;
-
 cameraLight.position.set(33,10,3);
-
 cameraLight.lookAt(-1, 0, 0);
-
 cameraLight.update();
+```
 
 And temporarily replace the camera at render time
-
+```java
 modelBatch.begin(cameraLight);
-
 modelBatch.render(modelInstance);
-
 modelBatch.end();
+```
 
 <p align="center">[[/images/image_3.png|width=600px]]</p>
 
@@ -145,7 +128,6 @@ The idea here is that everything we see with this camera should be bright, thus 
 #### Exercise
 
 * Render scene of previous exercise to a frame buffer, revert the main scene to its normal state/camera
-
 * Create a screenshot of this frame buffer to make sure everything is correct
 
 #### Notes
@@ -157,64 +139,43 @@ The idea here is that everything we see with this camera should be bright, thus 
 The main scene is reverted to its original state (using the previous camera) but the scene is now rendered twice:
 
 * Original view, "player" view, on screen
-
 * Light view, in a frame buffer
 
 The new render function is:
 
+```java
 public FrameBuffer    	frameBuffer;
-
 public static final int	DEPTHMAPIZE	= 1024;
-
 public void renderLight()
-
 {
-
 	if (frameBuffer == null)
-
 	{
-
     		frameBuffer = new FrameBuffer(Format.RGBA8888, DEPTHMAPIZE, DEPTHMAPIZE, true);
-
 	}
-
 	frameBuffer.begin();
-
 	Gdx.gl.glClearColor(0, 0, 0, 1);
-
 	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
-
 	modelBatch.begin(cameraLight);
-
 	modelBatch.render(modelInstance);
-
 	modelBatch.end();
-
 	if (takeScreenshots)
-
 	{
-
     		ScreenshotFactory.saveScreenshot(frameBuffer.getWidth(), frameBuffer.getHeight(), "depthmap");
-
 	}
-
 	frameBuffer.end();
-
 }
+```
 
 And it should be called from the render
 
+```java
 public void render(final float delta)
-
 {
-
 	act(delta);
-
 	renderLight();
-
 	renderScene();
-
 }
+```
 
 We now have two screenshots when pressing F2, the main scene
 
@@ -237,9 +198,7 @@ The size of the frame buffer (*DEPTHMAPIZE*) can be adjusted for higher/lower sh
 #### Notes
 
 * This will need a new shader for the depth map
-
 * Depth is just the length of the vector *(position,light position)*
-
 * To get a value between [0,1] just divide by the far value of the camera
 
 #### Solution
@@ -252,33 +211,27 @@ This image will be used later to decide on what is in shadow or not.
 
 What we need first is to copy/paste the scene *ShaderProgram* and *ModelBatch* :
 
+```java
 shaderProgramDepthMap = setupShader("depthmap");
-
 modelBatchDepthMap = new ModelBatch(new DefaultShaderProvider()
-
 {
-
 	@Override
-
 	protected Shader createShader(final Renderable renderable)
-
 	{
-
     		return new DepthMapShader(renderable, shaderProgramDepthMap);
-
 	}
-
 });
+```
 
 You can also copy/paste the *SimpleTextureShader* and create a new one called *DepthMapShader*, it’s basically the same except it doesn’t need some uniforms/attributes (texture information, normal matrix,...). This is purely optional (just in case you would need to do some specific work on the shader later).
 
 And of course use this new *ModelBatch* in the frame buffer
 
+```java
 modelBatchDepthMap.begin(cameraLight);
-
 modelBatchDepthMap.render(modelInstance);
-
 modelBatchDepthMap.end();
+```
 
 Also create the depthmap fragment and vertex shaders by copy/pasting the scene shaders (in the android project, assets).
 
@@ -290,17 +243,14 @@ Now what we want in the frame buffer is the depth map, then length between each 
 
 So in the vertex shader we now need to save the vertex coordinates in a varying for the fragment shader
 
+```glsl
 varying vec4 v_position;
-
 void main()
-
 {
-
 	v_position = u_worldTrans*vec4(a_position, 1.0);
-
 	gl_Position = u_projViewTrans *v_position;
-
 }
+```
 
 What is done here is that the position is saved after applying transformation on the object (the scene is scaled in this project) but before applying the camera projection.
 
