@@ -39,11 +39,11 @@ modelBatch.end();
 
 <p align="center">[[/images/image_3.png|width=600px]]</p>
 
-What we have done here is just create a regular camera, but placed on the light object itself, it means that what is visible with this camera is also visible from the light. We’ve set up an high fov (120°) in order to enlarge what light will "see".
+What we have done here is just create a regular camera, but placed on the light object itself, it means that what is visible with this camera is also visible from the light. We've set up an high fov (120°) in order to enlarge what light will "see".
 
 The far is set to 100, meaning the camera can see the whole scene, but we could set a different value depending on the light parameters.
 
-The idea here is that everything we see with this camera should be bright, thus everything else should be in shadow later as it can’t be seen by the light. So we need a way to check from the scene camera what is really visible from the light camera point of view.
+The idea here is that everything we see with this camera should be bright, thus everything else should be in shadow later as it can't be seen by the light. So we need a way to check from the scene camera what is really visible from the light camera point of view.
 
 ### Rendering to frame buffer
 
@@ -107,7 +107,7 @@ And the frame buffer
 
 <p align="center">[[/images/image_5.png|width=600px]]</p>
 
-This last view is highly deformed (high fov and doesn’t depend on the window size anymore), but we don’t care as the player will never see it.
+This last view is highly deformed (high fov and doesn't depend on the window size anymore), but we don't care as the player will never see it.
 
 The size of the frame buffer (`DEPTHMAPIZE`) can be adjusted for higher/lower shadow quality.
 
@@ -145,7 +145,7 @@ modelBatchDepthMap = new ModelBatch(new DefaultShaderProvider()
 });
 ```
 
-You can also copy/paste the `SimpleTextureShader` and create a new one called `DepthMapShader`, it’s basically the same except it doesn’t need some uniforms/attributes (texture information, normal matrix,...). This is purely optional (just in case you would need to do some specific work on the shader later).
+You can also copy/paste the `SimpleTextureShader` and create a new one called `DepthMapShader`, it's basically the same except it doesn't need some uniforms/attributes (texture information, normal matrix,...). This is purely optional (just in case you would need to do some specific work on the shader later).
 
 And of course use this new `ModelBatch` in the frame buffer
 
@@ -206,7 +206,7 @@ The framebuffer content now becomes :
 
 A darker pixel means the point is farther away from the camera.
 
-At this point we could theoretically use an Alpha texture for the frame buffer (`Format.Alpha` instead of `Format.RGBA8888`) as we don’t need the 4 color components, but this format is not well supported on mobile device, should be ok on PC though.
+At this point we could theoretically use an Alpha texture for the frame buffer (`Format.Alpha` instead of `Format.RGBA8888`) as we don't need the 4 color components, but this format is not well supported on mobile device, should be ok on PC though.
 We could also use some pack/unpack functions to store depth on all 4 components (32 bits) of the texture, but it makes the screenshots hard to understand.
 
 ### Rendering "depth map" on main render
@@ -350,7 +350,7 @@ gl_FragColor 	= finalColor;
 
 Result is not perfect but we are getting there
 <p align="center">[[/images/image_10.png|width=600px]]</p>
-Looking the other way we can see it’s not so good
+Looking the other way we can see it's not so good
 
 <p align="center">[[/images/image_11.png|width=600px]]</p>
 
@@ -381,8 +381,8 @@ void main()
 }
 ```
 
-In practice we don’t check for equality but we check if the current point we are drawing is not behind the calculated depth `(lenDepthMap<lenToLight)` because there could be objects in front of the light that don’t cast shadows but are still impacted by lights.
-For example in our scene let’s say there are some particles between the light and the monster (anything, vapor, bullet trail,...), we don’t want them to cast shadows as it would be too costly (if we were using cache it would have to be updated every time a particle moves) but we still want them to be darker/lighter depending on whether they are in a shadow or not. So doing this simple comparison will act as if the object was transparent to light but will still be darker in shadows.
+In practice we don't check for equality but we check if the current point we are drawing is not behind the calculated depth `(lenDepthMap<lenToLight)` because there could be objects in front of the light that don't cast shadows but are still impacted by lights.
+For example in our scene let's say there are some particles between the light and the monster (anything, vapor, bullet trail,...), we don't want them to cast shadows as it would be too costly (if we were using cache it would have to be updated every time a particle moves) but we still want them to be darker/lighter depending on whether they are in a shadow or not. So doing this simple comparison will act as if the object was transparent to light but will still be darker in shadows.
 
 We also add an error margin (`lenToLight-0.005`) because the precision is never high enough to get a perfect 1 to 1 pixel definition between the scene and the light frame buffer. There are many ways to manage this error margin, this is just the easiest one to implement.
 
@@ -404,7 +404,7 @@ In the light view only the point with a brightness of 0.75 exists, it means the 
 
 ##### Dimmer light
 
-Now we just add a little calculation to get a light that gets dimmer when it’s further away from the source.
+Now we just add a little calculation to get a light that gets dimmer when it's further away from the source.
 
 ```glsl
 if(lenDepthMap<lenToLight-0.005){
@@ -414,13 +414,13 @@ if(lenDepthMap<lenToLight-0.005){
 }
 ```
 
-It’s not a huge difference when far is set to a high value, but it still is a bit better
+It's not a huge difference when far is set to a high value, but it still is a bit better
 
 <p align="center">[[/images/image_15.png|width=600px]]</p>
 
 ##### Cleaning
 
-I won’t detail code cleaning, just have a look at the project, the idea is to have an abstract class called `Light` that could refer to any light, and a child class called `DirectionalLight` that just applies to directional lights.
+I won't detail code cleaning, just have a look at the project, the idea is to have an abstract class called `Light` that could refer to any light, and a child class called `DirectionalLight` that just applies to directional lights.
 
 At this point if you have something that works you can just copy/paste the `part2` package of the tutorial project to start the next parts with a clean code.
 
