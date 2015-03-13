@@ -6,7 +6,7 @@ This project is a simple LibGdx project with PC, Android & iOS support. If you a
 
 There is just one big project for the whole tutorial, but each part is separated in its own package, you can choose which part should be launched by modifying the `ShadowMapping` class (`com.microbasic.sm` in the core project).
 
-Everything is customized as we will have to personalize stuffs later, so for example we don’t use the included shaders, we just use our own passthrough shader that will be completed later on. It might seem useless for now, but it will be used later.
+Everything is customized as we will have to personalize stuffs later, so for example we don't use the included shaders, we just use our own passthrough shader that will be completed later on. It might seem useless for now, but it will be used later.
 
 If you need help importing the project please refer to the LibGdx documentation:
 [http://libgdx.badlogicgames.com/documentation.html](http://libgdx.badlogicgames.com/documentation.html)
@@ -25,7 +25,7 @@ The scene we will use is just a complex enough test case :
 * Floating objects
 * High vertex count
 
-It’s just a single big model that contains everything, it uses some elements created for one of my games that I just randomly put together to get this scene.
+It's just a single big model that contains everything, it uses some elements created for one of my games that I just randomly put together to get this scene.
 
 This is a voxel scene with around 36 000 voxels (in the original file, before export), slightly optimized (19 060 vertices, 10 123 faces). This vertices count is high enough to notice when bad optimization happen, and low enough to not disturb development.
 
@@ -41,7 +41,7 @@ You can press the F2 key to take screenshots, they will be saved in the `desktop
 
 Current shader is a simple pass through that adds some internal shadows on faces depending on their normal (just to guess the volume of objects)
 
-The shader program (`SimpleTextureShader`) is a simplified version of the default LibGdx shader program that removes everything we don’t need.
+The shader program (`SimpleTextureShader`) is a simplified version of the default LibGdx shader program that removes everything we don't need.
 
 ### Tool classes
 
