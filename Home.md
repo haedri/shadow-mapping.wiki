@@ -10,6 +10,7 @@ It is best if you already have some knowledge about :
 * Shaders
 I will try to do a tutorial as I like them : small “exercises” with steps and hints so that you can find the answer by yourself, and my solution after. There will be lots of “useless” steps, that are just here to help understand how things work.
 
+[[/images/image23.png|width=500px]]
 
 For the best viewing experience this tutorial should be viewed in PDF: http://www.microbasic.net/resources/tutorials/shadow-mapping-with-libgdx/
 # Disclaimer
