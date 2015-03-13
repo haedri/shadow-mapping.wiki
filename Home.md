@@ -21,9 +21,9 @@ For the best viewing experience this tutorial should be viewed in PDF: [http://w
 
 ## Disclaimer
 
-There are hundreds of different techniques that can be used for shadow mapping (especially when dealing with multiple lights), in this tutorial we will just see one that works with Libgdx 1.5 & Open GL 2.0, it is not the most optimized one, it’s just to cover the basic and get something that works.
+There are hundreds of different techniques that can be used for shadow mapping (especially when dealing with multiple lights), in this tutorial we will just see one that works with Libgdx 1.5 & Open GL 2.0, it is not the most optimized one, it's just to cover the basic and get something that works.
 
-I am not a native english speaker, there can be some typos or badly written sentences, don’t hesitate to contact me if you want to correct this tutorial (you can just fork the github wiki for example), no worries!
+I am not a native english speaker, there can be some typos or badly written sentences, don't hesitate to contact me if you want to correct this tutorial (you can just fork the github wiki for example), no worries!
 
 ## Table of content
 
