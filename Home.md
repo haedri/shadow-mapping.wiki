@@ -18,8 +18,8 @@ I will try to do a tutorial as I like them : small "exercises" with steps and hi
 <p align="center">[[/images/image_0.png|width=600px]]</p>
 
 This tutorial is available on:
-* [Github](https://github.com/haedri/shadow-mapping) : work repository with source code & tutorial, you can fork it to participate
-* [microbasic.net](http://www.microbasic.net/resources/tutorials/shadow-mapping-with-libgdx/) : "stable" release, PDF & ZIP downloads
+* [Github](https://github.com/haedri/shadow-mapping) : work repository with source code & tutorial, you can fork it to help
+* [Microbasic.net](http://www.microbasic.net/resources/tutorials/shadow-mapping-with-libgdx/) : "stable" release, PDF & ZIP downloads
 
 ## Disclaimer
 
