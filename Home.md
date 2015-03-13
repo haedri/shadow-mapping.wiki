@@ -4,6 +4,7 @@ In this tutorial we will see how to do some shadow mapping with Libgdx, it will 
 * Point Lights
 * Multiple lights, multi-pass / forward rendering
 * It will cover shadows, not lighting techniques (colors, reflection,...)
+
 It is best if you already have some knowledge about :
 * 3D with Libgdx
 * Shaders
