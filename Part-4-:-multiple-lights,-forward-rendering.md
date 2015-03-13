@@ -2,7 +2,7 @@
 
 ### Introduction
 
-There are lots of techniques to render multiple lights, usually you will hear about deferred shading, it seems to be the most common approach nowadays. But here we will focus here on forward rendering, it’s easier to work with and it will work on desktop & mobile (even old devices).
+There are lots of techniques to render multiple lights, usually you will hear about deferred shading, it seems to be the most common approach nowadays. But here we will focus here on forward rendering, it's easier to work with and it will work on desktop & mobile (even old devices).
 
 A simple approach that could work in our case (few lights) is to use an array of depth map textures and combine them when rendering the scene. Problem is that it might work here but in a real test case you will quickly run out of available textures units and it will be hardware dependent, so we will not do that.
 
@@ -19,7 +19,7 @@ In point 2 the scene geometry will be rendered one time per lights, which of cou
 #### Exercise
 
 * Create an intermediate frame buffer that will just be an exact replica of what is actually displayed on screen
-* It should have its own shader (based on *SimpleTextureShader*), and copied/pasted shaders from the scene
+* It should have its own shader (based on `SimpleTextureShader`), and copied/pasted shaders from the scene
 
 #### Notes
 
@@ -29,11 +29,11 @@ In point 2 the scene geometry will be rendered one time per lights, which of cou
 
 First we have to duplicate some elements:
 
-* *SimpleTextureShader* (from tools package) to *ShadowMapShader*
-* *scene_v.glsl *to* shadows_v.glsl*
-* *scene_f.glsl *to* shadows_f.glsl*
+* `SimpleTextureShader` (from tools package) to `ShadowMapShader`
+* `scene_v.glsl` to `shadows_v.glsl`
+* `scene_f.glsl` to `shadows_f.glsl`
 
-And adapt the code (MainScreen)
+And adapt the code (`MainScreen`)
 
 ```java
 private ShaderProgram                	shaderProgramShadows;
@@ -90,7 +90,7 @@ public void render(final float delta)
 }
 ```
 
-This is fairly easy, just copy/paste/adapt existing rendering code, make sure the frame buffer is the same size as the screen, and don’t mess up the renamed variables. To make sure the new shader is really used you can slightly modify it and see if modifications appear in the screenshots.
+This is fairly easy, just copy/paste/adapt existing rendering code, make sure the frame buffer is the same size as the screen, and don't mess up the renamed variables. To make sure the new shader is really used you can slightly modify it and see if modifications appear in the screenshots.
 
 When taking screenshots the scene and shadow screenshots must be the same.
 
@@ -106,7 +106,7 @@ When taking screenshots the scene and shadow screenshots must be the same.
 
 #### Solution
 
-Just adapt the shadows fragment shader, we don’t need to use the actual texture color now we just have to insert the shadow/light part on to the final image.
+Just adapt the shadows fragment shader, we don't need to use the actual texture color now we just have to insert the shadow/light part on to the final image.
 
 ```glsl
 void main()
@@ -140,15 +140,15 @@ And now the frame buffer should just contain lighting information
 #### Notes
 
 * When drawing a pixel you will need to get the pixel color (light information) from the previous frame buffer
-* gl_FragCoord fragment shader variable contains the coordinates of the pixel being drawn (coordinate is in pixel, so you need the screen width/height to get a [0,1] value)
+* `gl_FragCoord` fragment shader variable contains the coordinates of the pixel being drawn (coordinate is in pixel, so you need the screen width/height to get a `[0,1]` value)
 
 #### Solution
 
 The idea now is to remove our current light calculation in the scene shader, instead we will use lighting information from the shadow framebuffer.
 
-So for every pixel in the scene shader we will need to retrieve the pixel at the same position in the shadow framebuffer and multiply its alpha value. It’s fairly easy to know what pixel is being drawn from within the fragment shader, problem is that this pixel is in screen coordinates (pixels) and the texture from the framebuffer is in [0,1] range coordinates, so we need to know the screen size to adjust variables.
+So for every pixel in the scene shader we will need to retrieve the pixel at the same position in the shadow framebuffer and multiply its alpha value. It's fairly easy to know what pixel is being drawn from within the fragment shader, problem is that this pixel is in screen coordinates (pixels) and the texture from the framebuffer is in `[0,1]` range coordinates, so we need to know the screen size to adjust variables.
 
-Let’s send all these informations to the scene shader
+Let's send all these informations to the scene shader
 
 ```java
 /**
@@ -171,7 +171,7 @@ public void renderScene()
 }
 ```
 
-The previous call to currentLight.applyToShader(shaderProgram); is removed as we won’t use it anymore and instead we bind the framebuffer texture and we send the screen size to the shader.
+The previous call to `currentLight.applyToShader(shaderProgram);` is removed as we won't use it anymore and instead we bind the framebuffer texture and we send the screen size to the shader.
 
 In the scene vertex shader we just remove unnecessary code, everything related to light calculation is not necessary anymore
 
@@ -221,7 +221,7 @@ void main()
 
 The code is quite easy to understand, we retrieve the pixel in the frame buffer and apply it to the current pixel we are writing on the screen.
 
-The final result should be the same as before as we didn’t change anything to lights yet, except shadows are now rendered separately.
+The final result should be the same as before as we didn't change anything to lights yet, except shadows are now rendered separately.
 
 <p align="center">[[/images/image_21.png|width=600px]]</p><p align="center">[[/images/image_22.png|width=600px]]</p>
 
@@ -231,7 +231,7 @@ The final result should be the same as before as we didn’t change anything to 
 
 #### Exercise
 
-* Add a new point light on the torch (0, 13.8, 32)
+* Add a new point light on the torch `(0, 13.8, 32)`
 * Render shadows/lights from those 2 point lights on the shadow framebuffer
 * Reinsert the old directional light
 
@@ -239,7 +239,7 @@ The final result should be the same as before as we didn’t change anything to 
 
 * The easiest solution is to change the render function in the shader, rendering the geometry multiple times (one per light)
 * Default color is pitch black, we just need to add lights on each passes
-* Shadows/lights from each lights are rendered on top of each other using an additive blending for example context.setBlending(true, GL20.GL_ONE, GL20.GL_ONE);
+* Shadows/lights from each lights are rendered on top of each other using an additive blending for example `context.setBlending(true, GL20.GL_ONE, GL20.GL_ONE);`
 
 #### Solution
 
@@ -247,7 +247,7 @@ This is probably the hardest part to understand if you are not very familiar wit
 
 ##### Multiple lights
 
-First let’s add some code to handle multiple lights and remove reference to *currentLight* variable
+First let's add some code to handle multiple lights and remove reference to `currentLight` variable
 
 ```java
 public ArrayList<Light> lights = new ArrayList<Light>();
@@ -289,7 +289,7 @@ What we will try to do now is to change the shadow framebuffer so that it will c
 
 <p align="center">[[/images/image_26.png|width=600px]]</p>
 
-We will work on the *ShadowMapShader*, first add a reference to *MainScreen* (it must also be added in the *initShaders* function)
+We will work on the `ShadowMapShader`, first add a reference to *MainScreen* (it must also be added in the `initShaders` function)
 
 ```java
 public MainScreen	mainScreen;
@@ -298,7 +298,7 @@ public ShadowMapShader(final Renderable renderable, final ShaderProgram shaderPr
 	this.mainScreen = mainScreen;
 ```
 
-And then let’s work on the render function:
+And then let's work on the render function:
 
 ```java
 public void render(final Renderable renderable, final Attributes combinedAttributes)
@@ -342,15 +342,15 @@ public void render(final Renderable renderable, final Attributes combinedAttribu
 
 You can refer to the comments to understand better, but basically what needs to be understood
 
-* First pass is special, at this point the depth buffer is empty so vertex that should be hidden could still be drawn so we don’t want blending, else we will get some weird results.
+* First pass is special, at this point the depth buffer is empty so vertex that should be hidden could still be drawn so we don't want blending, else we will get some weird results.
 For example a vertex on the wall behind the monster might be drawn first even if it will not be visible later, then the monster vertex will be drawn on top. We just want the second vertex to be visible so we have to disable blending so that the one behind is overwritten.
-* On next passes the depth buffer is already filled, and we draw the exact same geometry, so we know invisible vertex won’t be drawn again. So we can just re enable blending, as we know it will now just blend whole shadow maps.
+* On next passes the depth buffer is already filled, and we draw the exact same geometry, so we know invisible vertex won't be drawn again. So we can just re enable blending, as we know it will now just blend whole shadow maps.
 
-A simple additive blending is used (*GL20.GL_ONE, GL20.GL_ONE*), we could use other blending methods for better results, but we will stick to this one for this tutorial.
+A simple additive blending is used (`GL20.GL_ONE, GL20.GL_ONE`), we could use other blending methods for better results, but we will stick to this one for this tutorial.
 
 For example if one pixel has a brightness of 0.3 for one light and 0.4 for another light then in the shadow map it will be 0.3+0.4=0.7
 
-Also the *applyToShader* functions in the *Lights* classes should be adapted, there’s no need to *begin() */* end()* the program anymore
+Also the `applyToShader` functions in the `Light` classes should be adapted, there's no need to `begin()`/`end()` the program anymore
 
 ```java
 @Override
@@ -366,7 +366,7 @@ If we render the scene there should be something like that
 
 <p align="center">[[/images/image_27.png|width=600px]]</p>
 
-If you look closely there should be some shadows, but very few, it’s because we add a default minimum brightness value in the shadow map (0.4) that gets blended (additive, so 0.8 minimum for 2 lights) and makes the scene a lot lighter than expected. We need to adapt the shaders, first in the shadow fragment shader
+If you look closely there should be some shadows, but very few, it's because we add a default minimum brightness value in the shadow map (0.4) that gets blended (additive, so 0.8 minimum for 2 lights) and makes the scene a lot lighter than expected. We need to adapt the shaders, first in the shadow fragment shader
 
 ```glsl
 if(lenDepthMap<lenToLight-0.005){
@@ -395,7 +395,7 @@ lights.add(new DirectionalLight(this, new Vector3(33, 10, 3), new Vector3(-10, 0
 
 If you render the scene at this point you should just get some weird result as code is currently set to use cubemaps. So we will need to handle two different cases in the shadow shaders, and use a sampler2d or samplerCube accordingly.
 
-In the PointLight class:
+In the `PointLight` class:
 
 ```java
 public void applyToShader(final ShaderProgram sceneShaderProgram)
@@ -409,7 +409,7 @@ public void applyToShader(final ShaderProgram sceneShaderProgram)
 }
 ```
 
-And in the DirectionalLight class:
+And in the `DirectionalLight` class:
 
 ```java
 public void applyToShader(final ShaderProgram sceneShaderProgram)
@@ -424,7 +424,7 @@ public void applyToShader(final ShaderProgram sceneShaderProgram)
 }
 ```
 
-A new uniform needs to be created called *u_type* to distinguish the two cases, and the *u_depthMap* uniform is now split in two: *u_depthMapCube* and *u_depthMapDir*. The *textureNum* is also adapted in the *DirectionalLight* to avoid conflicts, theoretically in a real world program we should use the texture binder from LibGdx to manage these texture bindings.
+A new uniform needs to be created called `u_type` to distinguish the two cases, and the `u_depthMap` uniform is now split in two: `u_depthMapCube` and `u_depthMapDir`. The `textureNum` is also adapted in the `DirectionalLight` to avoid conflicts, theoretically in a real world program we should use the texture binder from LibGdx to manage these texture bindings.
 
 And finally the shadow fragment shader becomes:
 
@@ -468,7 +468,7 @@ void main()
 }
 ```
 
-Basically we just have two branches to calculate the *lenDepthMap* variable, the old one taken from the directional light part of this tutorial, and the cube map one we were using previously.
+Basically we just have two branches to calculate the `lenDepthMap` variable, the old one taken from the directional light part of this tutorial, and the cube map one we were using previously.
 
 <p align="center">[[/images/image_29.png|width=600px]]</p><p align="center">[[/images/image_30.png|width=600px]]</p>
 
@@ -483,8 +483,8 @@ We now have two point lights and one directional light and everything seems fine
 
 #### Notes
 
-* This is just an optimization part, we don’t need to render the light framebuffers each frame but just when necessary (when the scene changes, which doesn’t happen in our case, or when the light moves)
-* The moving light is just a sub class of the *PointLight*, it just needs to move each frame.
+* This is just an optimization part, we don't need to render the light framebuffers each frame but just when necessary (when the scene changes, which doesn't happen in our case, or when the light moves)
+* The moving light is just a sub class of the `PointLight`, it just needs to move each frame.
 
 #### Solution
 
@@ -492,16 +492,16 @@ We now have two point lights and one directional light and everything seems fine
 
 Currently lights are rendered each frame, this is unnecessary and instead lights should be rendered only when the scene changes (if an object moves for example) or when the light itself moves. So we will just add a simple cache system, a variable to set when we want the light to be updated.
 
-Update the *Light* class
+Update the `Light` class
 
 ```java
 public boolean            	needsUpdate    	= true;
 public abstract void act(float delta);
 ```
 
-By default the variable is *true* as light needs to be rendered on creation. The *act* function has been added for later use (just use an empty implementation for now).
+By default the variable is `true` as light needs to be rendered on creation. The `act` function has been added for later use (just use an empty implementation for now).
 
-In the light *render* functions we need to check if render is necessary
+In the light `render` functions we need to check if render is necessary
 
 ```java
 public void render(final ModelInstance modelInstance)
@@ -513,7 +513,7 @@ public void render(final ModelInstance modelInstance)
 	needsUpdate = false;
 ```
 
-And finally we can update the *MainScreen* *act* function:
+And finally we can update the `MainScreen` `act` function:
 
 ```java
 public void act(final float delta)
@@ -539,13 +539,13 @@ public void act(final float delta)
 ...
 ```
 
-We just force an update when taking a screenshot, else we could not get the shadow maps screenshots as the render function would not be called. And we also call the *act* functions of the light for later use.
+We just force an update when taking a screenshot, else we could not get the shadow maps screenshots as the render function would not be called. And we also call the `act` functions of the light for later use.
 
 If you execute the code the result should be exactly the same, except there should be a huge FPS improvement.
 
 ##### Moving light
 
-To check if cache works we will create a new light at the top of scene, it should just move in circle. Create a new class called *MovingPointLight* that extends PointLight
+To check if cache works we will create a new light at the top of scene, it should just move in circle. Create a new class called `MovingPointLight` that extends PointLight
 
 ```java
 public class MovingPointLight extends PointLight
@@ -575,6 +575,6 @@ And add it to the scene
 lights.add(new MovingPointLight(this, new Vector3(0f, 30.0f, 0f)));
 ```
 
-And that’s it, we now have a moving light
+And that's it, we now have a moving light
 
 ![image alt text](image_31.gif)
