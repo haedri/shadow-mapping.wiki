@@ -10,18 +10,18 @@ Basically a cube map is an object composed of 6 textures, one for each face of t
 
 #### Exercise
 
-* Create a new *Light* class (based on *DirectionalLight*)
-* Place the light on the scene (-25.5, 12.0, -26) replacing the previous one
-* Use *FrameBufferCubeMap* instead of *FrameBuffer*, render the scene to the 6 sides
+* Create a new `Light` class (based on `DirectionalLight`)
+* Place the light on the scene `(-25.5, 12.0, -26)` replacing the previous one
+* Use `FrameBufferCubeMap` instead of `FrameBuffer`, render the scene to the 6 sides
 
 #### Notes
 
 * Don’t forget to add a higher near for the light camera as the light will end up inside a sprite, so it needs to ignore geometry near itself
-* The light must now render the scene 6 times, the frame buffer begin(side,camera) function must be called 1 time per side, the end() function should be called only once, at the end
+* The light must now render the scene 6 times, the frame buffer `begin(side,camera)` function must be called 1 time per side, the `end()` function should be called only once, at the end
 
 #### Solution
 
-First copy/paste the *DirectionalLight* class, and call it *PointLight*, it will be a good start. Replace the light on the scene by this one, placing it at the specified coordinates.
+First copy/paste the `DirectionalLight` class, and call it `PointLight`, it will be a good start. Replace the light on the scene by this one, placing it at the specified coordinates.
 
 Remove all references to the direction variable for this class, they won’t be used for a point light as this light emits in all directions.
 
@@ -29,7 +29,7 @@ If you render the scene at this point you should just have a small part of the s
 
 <p align="center">[[/images/image_16.png|width=600px]]</p>
 
-Change the FrameBuffer to *FrameBufferCubeMap*, instantiation is the same (except height isn’t used as this is a square), but the render function changes as we need to render the scene 6 times (each side of the cube that will hold the final texture).
+Change the FrameBuffer to `FrameBufferCubeMap`, instantiation is the same (except height isn’t used as this is a square), but the render function changes as we need to render the scene 6 times (each side of the cube that will hold the final texture).
 
 ```java
 public FrameBufferCubeMap	frameBuffer;
@@ -64,9 +64,9 @@ public void render(final ModelInstance modelInstance)
 }
 ```
 
-We just go through the possible sides from* Cubemap.CubemapSide* beginning the frame buffer each time and rendering the scene. The *begin() *function takes care of positioning the camera accordingly. We need to call the *ScreenshotFactory* each time, we can’t call it only once as it would just store the latest side being written.
+We just go through the possible sides from `Cubemap.CubemapSide` beginning the frame buffer each time and rendering the scene. The `begin()` function takes care of positioning the camera accordingly. We need to call the `ScreenshotFactory` each time, we can’t call it only once as it would just store the latest side being written.
 
-If you render the scene it shouldn’t do anything special, render could crash as texture type in the shader is not correct, in this case just comment out the renderScene() call, we just need screenshots of the frame buffer content.
+If you render the scene it shouldn’t do anything special, render could crash as texture type in the shader is not correct, in this case just comment out the `renderScene()` call, we just need screenshots of the frame buffer content.
 
 One last thing to do is to adapt camera field of view, it needs to be set to 90° in order to get a perfect cube.
 
@@ -109,12 +109,12 @@ We now have a correct depth map to work with!
 
 #### Notes
 
-* Use *samplerCube* instead of *sampler2D* as the texture type in the shader
-* To get a pixel from the cubemap use* textureCube(u_depthMap, lightDirection) *
+* Use `samplerCube` instead of `sampler2D` as the texture type in the shader
+* To get a pixel from the cubemap use `textureCube(u_depthMap, lightDirection)`
 
 #### Solution
 
-We just have to work on the scene fragment shader here, the depthMap type must be changed from *sampler2D* to *samplerCube* as it is now a cube map texture, and to retrieve a pixel from this texture we need to use the *textureCube* function. This function takes a direction as a parameter, it is the vector (*current position, light position*), the same one we were using previously to create the depth map (how convenient)
+We just have to work on the scene fragment shader here, the depthMap type must be changed from `sampler2D` to `samplerCube` as it is now a cube map texture, and to retrieve a pixel from this texture we need to use the `textureCube` function. This function takes a direction as a parameter, it is the vector `(current position, light position)`, the same one we were using previously to create the depth map (how convenient)
 
 ```glsl
 uniform samplerCube u_depthMap;
