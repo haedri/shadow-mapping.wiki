@@ -101,6 +101,7 @@ This is better, we can still see some of the flame particle above, but it's not 
 
 We now have a correct depth map to work with!
 
+***
 ### Applying frame buffer
 
 #### Exercise
