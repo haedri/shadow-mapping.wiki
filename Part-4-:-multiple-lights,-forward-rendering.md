@@ -577,4 +577,5 @@ lights.add(new MovingPointLight(this, new Vector3(0f, 30.0f, 0f)));
 
 And that's it, we now have a moving light
 
-![image alt text](image_31.gif)
+
+<p align="center">[[/images/image_31.gif|width=600px]]</p>
