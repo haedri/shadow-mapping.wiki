@@ -37,15 +37,15 @@ Just check the different techniques of the wikipedia page
 
 And of course you can follow me on twitter or my blog if you want some updates or new tutorials (see below)
 
-## About the author
+### About the author
 
 Twitter : [@Haedri](https://twitter.com/haedri)
 
 Website : [http://www.microbasic.net](http://www.microbasic.net)
 
-Email : [haedri@microbasic.net](mailto:haedri@microbasic.net)
+Email : haedri@microbasic.net
 
-## Copyright information
+### Copyright information
 
 The tutorial itself (this pdf/webpage with associated images) is CC-by-nc, it means it can be distributed and modified as long as no commercial use is made out of it and you make appropriate credits (link to my website for example).
 
