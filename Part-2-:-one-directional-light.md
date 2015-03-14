@@ -45,6 +45,8 @@ The far is set to 100, meaning the camera can see the whole scene, but we could 
 
 The idea here is that everything we see with this camera should be bright, thus everything else should be in shadow later as it can't be seen by the light. So we need a way to check from the scene camera what is really visible from the light camera point of view.
 
+
+***
 ### Rendering to frame buffer
 
 #### Exercise
@@ -111,6 +113,7 @@ This last view is highly deformed (high fov and doesn't depend on the window siz
 
 The size of the frame buffer (`DEPTHMAPIZE`) can be adjusted for higher/lower shadow quality.
 
+***
 ### Creating a depth shader
 
 #### Exercise
@@ -209,6 +212,7 @@ A darker pixel means the point is farther away from the camera.
 At this point we could theoretically use an Alpha texture for the frame buffer (`Format.Alpha` instead of `Format.RGBA8888`) as we don't need the 4 color components, but this format is not well supported on mobile device, should be ok on PC though.
 We could also use some pack/unpack functions to store depth on all 4 components (32 bits) of the texture, but it makes the screenshots hard to understand.
 
+***
 ### Rendering "depth map" on main render
 
 #### Exercise
@@ -312,6 +316,7 @@ First we calculate the depth vector which contains the coordinates to look for i
 
 Now we can see the same depth map but viewed from the light, we can already guess where shadows should be
 
+***
 ### Applying shadows
 
 #### Introduction
