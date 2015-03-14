@@ -94,6 +94,7 @@ This is fairly easy, just copy/paste/adapt existing rendering code, make sure th
 
 When taking screenshots the scene and shadow screenshots must be the same.
 
+***
 ### Shadows frame buffer (1 light)
 
 #### Exercise
@@ -131,6 +132,7 @@ And now the frame buffer should just contain lighting information
 
 <p align="center">[[/images/image_20.png|width=600px]]</p>
 
+***
 ### Applying shadows frame buffer
 
 #### Exercise
@@ -227,6 +229,7 @@ The final result should be the same as before as we didn't change anything to li
 
 <p align="center">[[/images/image_23.png|width=600px]]</p>
 
+***
 ### Multi pass shader
 
 #### Exercise
@@ -474,6 +477,7 @@ Basically we just have two branches to calculate the `lenDepthMap` variable, the
 
 We now have two point lights and one directional light and everything seems fine.
 
+***
 ### Caching lights and adding a moving light
 
 #### Exercise
