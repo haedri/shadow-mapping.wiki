@@ -21,6 +21,15 @@ This tutorial is available on:
 * [Github](https://github.com/haedri/shadow-mapping) : work repository with source code & tutorial, you can fork it to help
 * [Microbasic.net](http://www.microbasic.net/resources/tutorials/shadow-mapping-with-libgdx/) : "stable" release, PDF & ZIP downloads
 
+### Table of content
+
+* [[Home]]
+* [[Part 1 : the scene]]
+* [[Part 2 : one directional light]]
+* [[Part 3 : one point light]]
+* [[Part 4 : multiple lights, forward rendering]]
+* [[Part 9 : Conclusion]]
+
 ### Disclaimer
 
 There are hundreds of different techniques that can be used for shadow mapping (especially when dealing with multiple lights), in this tutorial we will just see one that works with Libgdx 1.5 & Open GL 2.0, it is not the most optimized one, it's just to cover the basic and get something that works.
@@ -31,13 +40,4 @@ I am not a native english speaker, there can be some typos or badly written sent
 
 * Version 1.0 : 4 parts, available on microbasic.net only
 * Version 1.1 : 4 parts, available on github, new style
-
-### Table of content
-
-* [[Home]]
-* [[Part 1 : the scene]]
-* [[Part 2 : one directional light]]
-* [[Part 3 : one point light]]
-* [[Part 4 : multiple lights, forward rendering]]
-* [[Part 9 : Conclusion]]
 
