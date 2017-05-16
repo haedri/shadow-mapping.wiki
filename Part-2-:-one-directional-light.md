@@ -183,7 +183,7 @@ Then in the fragment shader we need to calculate the length of the vector `(v_po
 
 ```java
 shaderProgramDepthMap.begin();
-shaderProgramDepthMap.setUniformf("u_cameraFar", camera.far);
+shaderProgramDepthMap.setUniformf("u_cameraFar", cameraLight.far);
 shaderProgramDepthMap.setUniformf("u_lightPosition", cameraLight.position);
 shaderProgramDepthMap.end();
 modelBatchDepthMap.begin(cameraLight);
