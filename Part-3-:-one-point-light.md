@@ -29,7 +29,7 @@ If you render the scene at this point you should just have a small part of the s
 
 <p align="center">[[/images/image_16.png|width=600px]]</p>
 
-Change the FrameBuffer to `FrameBufferCubeMap`, instantiation is the same (except height isn't used as this is a square), but the render function changes as we need to render the scene 6 times (each side of the cube that will hold the final texture).
+Change the FrameBuffer to `FrameBufferCubeMap`, instantiation is the same, but the render function changes as we need to render the scene 6 times (each side of the cube that will hold the final texture).
 
 ```java
 public FrameBufferCubeMap	frameBuffer;
@@ -48,7 +48,8 @@ public void render(final ModelInstance modelInstance)
 	for (int s = 0; s <= 5; s++)
 	{
     	Cubemap.CubemapSide side = Cubemap.CubemapSide.values()[s];
-    	frameBuffer.begin(side, camera);
+	frameBuffer.begin();
+	frameBuffer.bindSide(side, camera);
     	Gdx.gl.glClearColor(0, 0, 0, 1);
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
     	modelBatch.begin(camera);
