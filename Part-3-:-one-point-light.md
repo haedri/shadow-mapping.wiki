@@ -48,8 +48,8 @@ public void render(final ModelInstance modelInstance)
 	for (int s = 0; s <= 5; s++)
 	{
     	Cubemap.CubemapSide side = Cubemap.CubemapSide.values()[s];
-	frameBuffer.begin();
-	frameBuffer.bindSide(side, camera);
+    	frameBuffer.begin();
+    	frameBuffer.bindSide(side, camera);
     	Gdx.gl.glClearColor(0, 0, 0, 1);
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
     	modelBatch.begin(camera);
