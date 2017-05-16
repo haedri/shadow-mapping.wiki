@@ -207,7 +207,7 @@ The framebuffer content now becomes :
 
 <p align="center">[[/images/image_6.png|width=600px]]</p>
 
-A darker pixel means the point is farther away from the camera.
+A brighter pixel means the point is farther away from the camera.
 
 At this point we could theoretically use an Alpha texture for the frame buffer (`Format.Alpha` instead of `Format.RGBA8888`) as we don't need the 4 color components, but this format is not well supported on mobile device, should be ok on PC though.
 We could also use some pack/unpack functions to store depth on all 4 components (32 bits) of the texture, but it makes the screenshots hard to understand.
